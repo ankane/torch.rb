@@ -479,7 +479,7 @@ def generate_dispatch_params(function, params)
           if function.out?
             "const Tensor &"
           else
-            "const c10::optional<at::Tensor> &"
+            "const std::optional<at::Tensor> &"
           end
         elsif param[:modifier]
           if param[:modifier].include?("!") && function.retvals.size > 1
@@ -516,13 +516,13 @@ def generate_dispatch_params(function, params)
         "ArrayRef<double>"
       when "str"
         if param[:optional]
-          "c10::string_view"
+          "std::string_view"
         else
           "std::string"
         end
       when "Scalar"
         if param[:optional]
-          "const c10::optional<Scalar> &"
+          "const std::optional<Scalar> &"
         else
           "const Scalar &"
         end
@@ -533,7 +533,7 @@ def generate_dispatch_params(function, params)
       end
 
     if param[:optional] && !["Tensor", "Scalar"].include?(param[:type]) && !param[:type].start_with?("int[") && !param[:type].start_with?("SymInt[")
-      type = "c10::optional<#{type}>"
+      type = "std::optional<#{type}>"
     end
 
     "#{type} #{param[:name]}"
