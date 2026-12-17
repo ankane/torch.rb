@@ -79,7 +79,7 @@ struct RubyArgs {
   int idx;
 
   inline at::Tensor tensor(int i);
-  inline std::optional<at::Tensor> optionalTensor(int i);
+  inline c10::optional<at::Tensor> optionalTensor(int i);
   inline at::Scalar scalar(int i);
   // inline at::Scalar scalarWithDefault(int i, at::Scalar default_scalar);
   inline std::vector<at::Scalar> scalarlist(int i);
@@ -91,35 +91,35 @@ struct RubyArgs {
   inline c10::OptionalArray<int64_t> intlistOptional(int i);
   inline c10::OptionalArray<c10::SymInt> symintlistOptional(int i);
   inline std::vector<int64_t> intlistWithDefault(int i, std::vector<int64_t> default_intlist);
-  inline std::optional<at::Generator> generator(int i);
+  inline c10::optional<at::Generator> generator(int i);
   inline at::Storage storage(int i);
   inline at::ScalarType scalartype(int i);
   inline at::ScalarType scalartypeWithDefault(int i, at::ScalarType default_scalartype);
-  inline std::optional<at::ScalarType> scalartypeOptional(int i);
-  inline std::optional<at::Scalar> scalarOptional(int i);
-  inline std::optional<int64_t> toInt64Optional(int i);
-  inline std::optional<c10::SymInt> toSymIntOptional(int i);
-  inline std::optional<bool> toBoolOptional(int i);
-  inline std::optional<double> toDoubleOptional(int i);
+  inline c10::optional<at::ScalarType> scalartypeOptional(int i);
+  inline c10::optional<at::Scalar> scalarOptional(int i);
+  inline c10::optional<int64_t> toInt64Optional(int i);
+  inline c10::optional<c10::SymInt> toSymIntOptional(int i);
+  inline c10::optional<bool> toBoolOptional(int i);
+  inline c10::optional<double> toDoubleOptional(int i);
   inline c10::OptionalArray<double> doublelistOptional(int i);
   inline at::Layout layout(int i);
   inline at::Layout layoutWithDefault(int i, at::Layout default_layout);
-  inline std::optional<at::Layout> layoutOptional(int i);
+  inline c10::optional<at::Layout> layoutOptional(int i);
   inline at::Device device(int i);
   inline at::Device deviceWithDefault(int i, const at::Device& default_device);
-  // inline std::optional<at::Device> deviceOptional(int i);
+  // inline c10::optional<at::Device> deviceOptional(int i);
   // inline at::Dimname dimname(int i);
   // inline std::vector<at::Dimname> dimnamelist(int i);
-  // inline std::optional<std::vector<at::Dimname>> toDimnameListOptional(int i);
+  // inline c10::optional<std::vector<at::Dimname>> toDimnameListOptional(int i);
   inline at::MemoryFormat memoryformat(int i);
-  inline std::optional<at::MemoryFormat> memoryformatOptional(int i);
+  inline c10::optional<at::MemoryFormat> memoryformatOptional(int i);
   // inline at::QScheme toQScheme(int i);
   inline std::string string(int i);
   inline std::string stringWithDefault(int i, const std::string& default_str);
-  inline std::optional<std::string> stringOptional(int i);
-  inline std::string_view stringView(int i);
-  // inline std::string_view stringViewWithDefault(int i, const std::string_view default_str);
-  inline std::optional<std::string_view> stringViewOptional(int i);
+  inline c10::optional<std::string> stringOptional(int i);
+  inline c10::string_view stringView(int i);
+  // inline c10::string_view stringViewWithDefault(int i, const c10::string_view default_str);
+  inline c10::optional<c10::string_view> stringViewOptional(int i);
   // inline PyObject* pyobject(int i);
   inline int64_t toInt64(int i);
   inline c10::SymInt toSymInt(int i);
@@ -137,8 +137,8 @@ inline at::Tensor RubyArgs::tensor(int i) {
   return Rice::detail::From_Ruby<torch::Tensor>().convert(args[i]);
 }
 
-inline std::optional<at::Tensor> RubyArgs::optionalTensor(int i) {
-  if (NIL_P(args[i])) return std::nullopt;
+inline c10::optional<at::Tensor> RubyArgs::optionalTensor(int i) {
+  if (NIL_P(args[i])) return c10::nullopt;
   return tensor(i);
 }
 
@@ -224,8 +224,8 @@ inline c10::OptionalArray<c10::SymInt> RubyArgs::symintlistOptional(int i) {
   return symintlist(i);
 }
 
-inline std::optional<at::Generator> RubyArgs::generator(int i) {
-  if (NIL_P(args[i])) return std::nullopt;
+inline c10::optional<at::Generator> RubyArgs::generator(int i) {
+  if (NIL_P(args[i])) return c10::nullopt;
   return Rice::detail::From_Ruby<torch::Generator>().convert(args[i]);
 }
 
@@ -280,33 +280,33 @@ inline at::ScalarType RubyArgs::scalartypeWithDefault(int i, at::ScalarType defa
   return scalartype(i);
 }
 
-inline std::optional<ScalarType> RubyArgs::scalartypeOptional(int i) {
-  if (NIL_P(args[i])) return std::nullopt;
+inline c10::optional<ScalarType> RubyArgs::scalartypeOptional(int i) {
+  if (NIL_P(args[i])) return c10::nullopt;
   return scalartype(i);
 }
 
-inline std::optional<Scalar> RubyArgs::scalarOptional(int i) {
-  if (NIL_P(args[i])) return std::nullopt;
+inline c10::optional<Scalar> RubyArgs::scalarOptional(int i) {
+  if (NIL_P(args[i])) return c10::nullopt;
   return scalar(i);
 }
 
-inline std::optional<int64_t> RubyArgs::toInt64Optional(int i) {
-  if (NIL_P(args[i])) return std::nullopt;
+inline c10::optional<int64_t> RubyArgs::toInt64Optional(int i) {
+  if (NIL_P(args[i])) return c10::nullopt;
   return toInt64(i);
 }
 
-inline std::optional<c10::SymInt> RubyArgs::toSymIntOptional(int i) {
-  if (NIL_P(args[i])) return std::nullopt;
+inline c10::optional<c10::SymInt> RubyArgs::toSymIntOptional(int i) {
+  if (NIL_P(args[i])) return c10::nullopt;
   return toSymInt(i);
 }
 
-inline std::optional<bool> RubyArgs::toBoolOptional(int i) {
-  if (NIL_P(args[i])) return std::nullopt;
+inline c10::optional<bool> RubyArgs::toBoolOptional(int i) {
+  if (NIL_P(args[i])) return c10::nullopt;
   return toBool(i);
 }
 
-inline std::optional<double> RubyArgs::toDoubleOptional(int i) {
-  if (NIL_P(args[i])) return std::nullopt;
+inline c10::optional<double> RubyArgs::toDoubleOptional(int i) {
+  if (NIL_P(args[i])) return c10::nullopt;
   return toDouble(i);
 }
 
@@ -348,8 +348,8 @@ inline at::Layout RubyArgs::layoutWithDefault(int i, at::Layout default_layout) 
   return layout(i);
 }
 
-inline std::optional<at::Layout> RubyArgs::layoutOptional(int i) {
-  if (NIL_P(args[i])) return std::nullopt;
+inline c10::optional<at::Layout> RubyArgs::layoutOptional(int i) {
+  if (NIL_P(args[i])) return c10::nullopt;
   return layout(i);
 }
 
@@ -374,8 +374,8 @@ inline at::MemoryFormat RubyArgs::memoryformat(int i) {
   throw std::runtime_error("memoryformat not supported yet");
 }
 
-inline std::optional<at::MemoryFormat> RubyArgs::memoryformatOptional(int i) {
-  if (NIL_P(args[i])) return std::nullopt;
+inline c10::optional<at::MemoryFormat> RubyArgs::memoryformatOptional(int i) {
+  if (NIL_P(args[i])) return c10::nullopt;
   return memoryformat(i);
 }
 
@@ -388,20 +388,20 @@ inline std::string RubyArgs::stringWithDefault(int i, const std::string& default
   return Rice::detail::From_Ruby<std::string>().convert(args[i]);
 }
 
-inline std::optional<std::string> RubyArgs::stringOptional(int i) {
-  if (NIL_P(args[i])) return std::nullopt;
+inline c10::optional<std::string> RubyArgs::stringOptional(int i) {
+  if (NIL_P(args[i])) return c10::nullopt;
   return Rice::detail::From_Ruby<std::string>().convert(args[i]);
 }
 
 // string_view does not own data
-inline std::string_view RubyArgs::stringView(int i) {
-  return std::string_view(RSTRING_PTR(args[i]), RSTRING_LEN(args[i]));
+inline c10::string_view RubyArgs::stringView(int i) {
+  return c10::string_view(RSTRING_PTR(args[i]), RSTRING_LEN(args[i]));
 }
 
 // string_view does not own data
-inline std::optional<std::string_view> RubyArgs::stringViewOptional(int i) {
-  if (NIL_P(args[i])) return std::nullopt;
-  return std::string_view(RSTRING_PTR(args[i]), RSTRING_LEN(args[i]));
+inline c10::optional<c10::string_view> RubyArgs::stringViewOptional(int i) {
+  if (NIL_P(args[i])) return c10::nullopt;
+  return c10::string_view(RSTRING_PTR(args[i]), RSTRING_LEN(args[i]));
 }
 
 inline int64_t RubyArgs::toInt64(int i) {

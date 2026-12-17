@@ -1,6 +1,5 @@
-## 0.28.0 (unreleased)
+## 0.27.1 (unreleased)
 
-- Updated LibTorch to 2.16.0
 - Added `one_hot` method
 - Fixed `tensor` method returning non-leaf tensor with `requires_grad: true`
 - Fixed errors with argument parsing for certain methods

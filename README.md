@@ -419,12 +419,12 @@ Here’s the list of compatible versions.
 
 Torch.rb | LibTorch
 --- | ---
-0.28.x | 2.16.x
 0.27.x | 2.15.x
 0.26.x | 2.14.x
 0.25.x | 2.13.x
 0.24.x | 2.12.x
 0.23.x | 2.10.x
+0.22.x | 2.9.x
 
 ## Performance
 
